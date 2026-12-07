@@ -1,0 +1,106 @@
+## ConfigLens architecture diagrams - draw.io CSV import
+## Import in draw.io: Arrange > Insert > Advanced > CSV... then paste this file and click Import.
+## Generated from the same layout model as the .excalidraw files.
+# label: %label%
+# style: %shape%;whiteSpace=wrap;html=1;fillColor=%fill%;strokeColor=%stroke%;fontSize=%fs%;dashed=%dashed%;verticalAlign=%valign%;align=%align%;fontStyle=%fstyle%;spacingLeft=8;spacingTop=4;arcSize=8;size=12;boundedLbl=1;
+# namespace: csvimport-
+# identity: id
+# width: @w
+# height: @h
+# left: x
+# top: y
+# ignore: id,shape,fill,stroke,fs,dashed,valign,align,fstyle,x,y,w,h,e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13
+# layout: none
+# connect: {"from": "e1", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;"}
+# connect: {"from": "e2", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;", "label": "uses"}
+# connect: {"from": "e3", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;", "label": "HTTPS REST/JSON + Bearer JWT"}
+# connect: {"from": "e4", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;"}
+# connect: {"from": "e5", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;"}
+# connect: {"from": "e6", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;", "label": "get scans"}
+# connect: {"from": "e7", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;", "label": "implements"}
+# connect: {"from": "e8", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;"}
+# connect: {"from": "e9", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;", "label": "implements"}
+# connect: {"from": "e10", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;dashed=1;"}
+# connect: {"from": "e11", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;", "label": "reads fixtures"}
+# connect: {"from": "e12", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;", "label": "token + kubeconfig"}
+# connect: {"from": "e13", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;", "label": "list resources"}
+id,label,shape,fill,stroke,fs,dashed,valign,align,fstyle,x,y,w,h,e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13
+comp_title,ConfigLens — Component diagram,text,none,none,28,0,top,left,1,40,10,900,40,,,,,,,,,,,,,
+comp_fe,Frontend — frontend/src (React 19 · Vite · TypeScript),rounded=0,none,#4263eb,20,1,top,left,1,40,70,1900,380,,,,,,,,,,,,,
+comp_feApp,app/,rounded=0,none,#4263eb,16,1,top,left,1,70,120,260,300,comp_feFeat,,,,,,,,,,,,
+comp_store,store.ts<br>Redux: auth · scanSelection,rounded=1,#dbe4ff,#4263eb,13,0,middle,center,0,90,165,220,65,,,,,,,,,,,,,
+comp_router,router.tsx<br>React Router routes,rounded=1,#dbe4ff,#4263eb,13,0,middle,center,0,90,250,220,65,,,,,,,,,,,,,
+comp_guard,ProtectedRoute<br>+ AppShell (nav),rounded=1,#dbe4ff,#4263eb,13,0,middle,center,0,90,335,220,65,,,,,,,,,,,,,
+comp_feFeat,features/,rounded=0,none,#4263eb,16,1,top,left,1,360,120,1000,300,comp_feApi,comp_feCommon,,,,,,,,,,,
+comp_pg0,LoginPage<br>LoginForm · authSlice,rounded=1,#dbe4ff,#4263eb,12,0,middle,center,0,380,165,150,75,,,,,,,,,,,,,
+comp_pg1,NewScanPage,rounded=1,#dbe4ff,#4263eb,12,0,middle,center,0,540,165,150,75,,,,,,,,,,,,,
+comp_pg2,ScanHistoryPage,rounded=1,#dbe4ff,#4263eb,12,0,middle,center,0,700,165,150,75,,,,,,,,,,,,,
+comp_pg3,ScanDetailPage<br>useScanRecord,rounded=1,#dbe4ff,#4263eb,12,0,middle,center,0,860,165,150,75,,,,,,,,,,,,,
+comp_pg4,ComparisonSetupPage<br>ScanPicker,rounded=1,#dbe4ff,#4263eb,12,0,middle,center,0,1020,165,150,75,,,,,,,,,,,,,
+comp_pg5,CompareResultPage,rounded=1,#dbe4ff,#4263eb,12,0,middle,center,0,1180,165,150,75,,,,,,,,,,,,,
+comp_pt0,ScanCategorySelector<br>scanSelectionSlice,rounded=1,#dbe4ff,#4263eb,12,0,middle,center,0,380,300,182,80,,,,,,,,,,,,,
+comp_pt1,ScanParametersForm<br>+ 4 *ParamsFields,rounded=1,#dbe4ff,#4263eb,12,0,middle,center,0,572,300,182,80,,,,,,,,,,,,,
+comp_pt2,*ResultsView ×4<br>tables · trees · drawers,rounded=1,#dbe4ff,#4263eb,12,0,middle,center,0,764,300,182,80,,,,,,,,,,,,,
+comp_pt3,*ComparisonView ×4,rounded=1,#dbe4ff,#4263eb,12,0,middle,center,0,956,300,182,80,,,,,,,,,,,,,
+comp_pt4,useReferenceData,rounded=1,#dbe4ff,#4263eb,12,0,middle,center,0,1148,300,182,80,,,,,,,,,,,,,
+comp_feApi,api/,rounded=0,none,#4263eb,16,1,top,left,1,1390,120,270,300,,,comp_api,,,,,,,,,,
+comp_http,httpClient.ts<br>base URL · Bearer token<br>ProblemDetails → AppError,rounded=1,#dbe4ff,#4263eb,13,0,middle,center,0,1410,165,230,90,,,,,,,,,,,,,
+comp_apis,authApi · scanApi · aksApi<br>comparisonApi<br>referenceDataApi,rounded=1,#dbe4ff,#4263eb,13,0,middle,center,0,1410,290,230,90,,,,,,,,,,,,,
+comp_feCommon,components/common/,rounded=0,none,#4263eb,16,1,top,left,1,1690,120,230,300,,,,,,,,,,,,,
+comp_common,AppShell · ErrorBanner<br>StatusBadge<br>SeverityBadge<br>LoadingSpinner,rounded=1,#dbe4ff,#4263eb,13,0,middle,center,0,1705,165,200,120,,,,,,,,,,,,,
+comp_be,Backend — backend/src (ASP.NET Core · .NET 10) — clean / ports-and-adapters layering,rounded=0,none,#2f9e44,20,1,top,left,1,40,520,1900,1220,,,,,,,,,,,,,
+comp_api,ConfigLens.Api,rounded=0,none,#2f9e44,16,1,top,left,1,70,570,1840,240,,,,,,,,,,,,,
+comp_c0,AuthController<br>/api/auth/login,rounded=1,#d3f9d8,#2f9e44,12,0,middle,center,0,90,700,190,80,,,,comp_cred,comp_jwtsvc,,,,,,,,
+comp_c1,ReferenceData<br>Controller,rounded=1,#d3f9d8,#2f9e44,12,0,middle,center,0,290,700,190,80,,,,comp_p0,,,,,,,,,
+comp_c2,AksDiscovery<br>Controller<br>/api/aks/*,rounded=1,#d3f9d8,#2f9e44,12,0,middle,center,0,490,700,190,80,,,,comp_p1,,,,,,,,,
+comp_c3,AksDeployment<br>ScanController,rounded=1,#d3f9d8,#2f9e44,12,0,middle,center,0,690,700,190,80,,,,comp_sAks,,,,,,,,,
+comp_c4,ApplicationConfig<br>ScanController,rounded=1,#d3f9d8,#2f9e44,12,0,middle,center,0,890,700,190,80,,,,comp_sApp,,,,,,,,,
+comp_c5,ConfigCharacteristics<br>ScanController,rounded=1,#d3f9d8,#2f9e44,12,0,middle,center,0,1090,700,190,80,,,,comp_sChar,,,,,,,,,
+comp_c6,DependencyAccess.<br>ScanController,rounded=1,#d3f9d8,#2f9e44,12,0,middle,center,0,1290,700,190,80,,,,comp_sDep,,,,,,,,,
+comp_c7,ScanHistory<br>Controller<br>/api/scans,rounded=1,#d3f9d8,#2f9e44,12,0,middle,center,0,1490,700,190,80,,,,comp_memrepo,,,,,,,,,
+comp_c8,Comparison<br>Controller<br>/api/comparisons,rounded=1,#d3f9d8,#2f9e44,12,0,middle,center,0,1690,700,190,80,,,,comp_sCmp,,,,,,,,,
+comp_x0,Program.cs<br>DI composition root,rounded=1,#d3f9d8,#2f9e44,13,0,middle,center,0,90,615,340,60,,,,,,,,,,,,,
+comp_x1,ValidateRequestFilter<br>FluentValidation,rounded=1,#d3f9d8,#2f9e44,13,0,middle,center,0,450,615,340,60,,,,,,,,,,,,,
+comp_x2,ConfigLensExceptionHandler<br>RFC 7807 ProblemDetails,rounded=1,#d3f9d8,#2f9e44,13,0,middle,center,0,810,615,340,60,,,,,,,,,,,,,
+comp_x3,JWT Bearer auth · CORS<br>Swagger,rounded=1,#d3f9d8,#2f9e44,13,0,middle,center,0,1170,615,340,60,,,,,,,,,,,,,
+comp_x4,ScanIdJsonConverter<br>JsonStringEnumConverter,rounded=1,#d3f9d8,#2f9e44,13,0,middle,center,0,1530,615,340,60,,,,,,,,,,,,,
+comp_app,ConfigLens.Application,rounded=0,none,#f08c00,16,1,top,left,1,70,850,1840,310,,,,,,,,,,,,,
+comp_cred,ICredentialValidator → HardcodedCredentialValidator,rounded=1,#fff3bf,#f08c00,11,0,middle,center,0,90,880,285,45,,,,,,,,,,,,,
+comp_jwtsvc,IJwtTokenService → JwtTokenService,rounded=1,#fff3bf,#f08c00,12,0,middle,center,0,90,935,285,45,,,,,,,,,,,,,
+comp_sAks,AksDeployment<br>ScanService,rounded=1,#fff3bf,#f08c00,13,0,middle,center,0,690,895,190,70,,,,comp_p2,,,,,,,,,
+comp_sApp,AppConfiguration<br>ScanService,rounded=1,#fff3bf,#f08c00,13,0,middle,center,0,890,895,190,70,,,,comp_mask,,,,comp_p3,,,,,
+comp_sChar,Characteristics<br>ScanService,rounded=1,#fff3bf,#f08c00,13,0,middle,center,0,1090,895,190,70,,,,comp_engine,,,,comp_p4,,,,,
+comp_sDep,DependencyAccessibility<br>ScanService,rounded=1,#fff3bf,#f08c00,12,0,middle,center,0,1290,895,190,70,,,,comp_p5,,,,,,,,,
+comp_sCmp,IComparisonService<br>ComparisonService,rounded=1,#fff3bf,#f08c00,12,0,middle,center,0,1690,895,190,70,,,,comp_cmprs,,comp_memrepo,,,,,,,
+comp_valid,FluentValidation<br>validators ×6,rounded=1,#fff3bf,#f08c00,12,0,middle,center,0,395,1010,180,60,,,,,,,,,,,,,
+comp_ids,IScanIdGenerator<br>IClock,rounded=1,#fff3bf,#f08c00,12,0,middle,center,0,595,1010,180,60,,,,,,,,,,,,,
+comp_mask,IMaskingService<br>MaskingService,rounded=1,#fff3bf,#f08c00,12,0,middle,center,0,995,1010,180,60,,,,,,,,,,,,,
+comp_engine,ValidationEngine<br>+ 8 IRuleEvaluators,rounded=1,#fff3bf,#f08c00,12,0,middle,center,0,1195,1010,180,60,,,,,,,,,,,,,
+comp_rules,IRuleEvaluator strategies (per RuleType)<br>RequiredExists · NotEmpty<br>FormatMatch · AllowedValues<br>NumericRange · SessionYearExists<br>CrossApp · CrossEnvironment,shape=note,#fff9db,#868e96,12,0,middle,center,0,90,1000,285,140,,,,,,,,,,,,,
+comp_memrepo,InMemoryScanRepository<br>(IScanRepository impl),rounded=1,#d0ebff,#1971c2,12,0,middle,center,0,1490,1010,190,60,,,,,,,comp_p6,,,,,,
+comp_cmprs,AksComparer<br>AppConfigComparer<br>CharacteristicsComparer<br>DependencyComparer,rounded=1,#fff3bf,#f08c00,11,0,middle,center,0,1700,1000,190,90,,,,,,,,,,,,,
+comp_dom,ConfigLens.Domain (no project references — defines the ports),rounded=0,none,#9c36b5,16,1,top,left,1,70,1200,1840,200,,,,,,,,,,,,,
+comp_p0,«port»<br>IReferenceData<br>Provider,rounded=1,#f3d9fa,#9c36b5,12,0,middle,center,0,290,1240,190,75,,,,,,,,,,,,,
+comp_p1,«port»<br>IAksCluster<br>Directory,rounded=1,#f3d9fa,#9c36b5,12,0,middle,center,0,490,1240,190,75,,,,,,,,,,,,,
+comp_p2,«port»<br>IKubernetes<br>InventoryReader,rounded=1,#f3d9fa,#9c36b5,12,0,middle,center,0,690,1240,190,75,,,,,,,,,,,,,
+comp_p3,«port»<br>IApplication<br>ConfigurationClient,rounded=1,#f3d9fa,#9c36b5,12,0,middle,center,0,890,1240,190,75,,,,,,,,,,,,,
+comp_p4,«port»<br>IRuleSetProvider,rounded=1,#f3d9fa,#9c36b5,12,0,middle,center,0,1090,1240,190,75,,,,,,,,,,,,,
+comp_p5,«port»<br>IDependency<br>AccessibilityChecker,rounded=1,#f3d9fa,#9c36b5,12,0,middle,center,0,1290,1240,190,75,,,,,,,,,,,,,
+comp_p6,«port»<br>IScanRepository,rounded=1,#f3d9fa,#9c36b5,12,0,middle,center,0,1490,1240,190,75,,,,,,,,,,,,,
+comp_models,Models<br>Scan: ScanId · ScanRecord<br>ScanMetadata · *ScanResult<br>ConfigTree · RuleSet<br>Finding · Comparison results<br>ReferenceData · exceptions,rounded=1,#f3d9fa,#9c36b5,11,0,middle,center,0,1700,1235,190,150,,,,,,,,,,,,,
+comp_inf,ConfigLens.Infrastructure (adapters),rounded=0,none,#e03131,16,1,top,left,1,70,1440,1540,270,,,,,,,,,,,comp_sd,,
+comp_a0,SampleDataReference<br>DataProvider,rounded=1,#ffe3e3,#e03131,12,0,middle,center,0,290,1485,190,70,,,,,,,,,comp_p0,,,,
+comp_a1,AzureAksCluster<br>Directory,rounded=1,#ffe3e3,#e03131,12,0,middle,center,0,490,1485,190,70,,,,comp_conn,,,,,,comp_p1,,,
+comp_a2,AzureKubernetes<br>InventoryReader,rounded=1,#ffe3e3,#e03131,12,0,middle,center,0,690,1485,190,70,,,,comp_conn,,,,comp_mapper,,comp_p2,,,
+comp_a3,SampleDataApplication<br>ConfigurationClient,rounded=1,#ffe3e3,#e03131,12,0,middle,center,0,890,1485,190,70,,,,,,,,,comp_p3,,,,
+comp_a4,SampleDataRuleSet<br>Provider,rounded=1,#ffe3e3,#e03131,12,0,middle,center,0,1090,1485,190,70,,,,,,,,,,comp_p4,,,
+comp_a5,SampleDataDependency<br>AccessibilityChecker,rounded=1,#ffe3e3,#e03131,12,0,middle,center,0,1290,1485,190,70,,,,,,,,,,comp_p5,,,
+comp_conn,AksClusterConnector<br>ArmClient → kubeconfig → k8s client,rounded=1,#ffe3e3,#e03131,13,0,middle,center,0,290,1610,390,65,,,,,,,,,,,,comp_armx,comp_aksx
+comp_mapper,KubernetesResource<br>Mapper,rounded=1,#ffe3e3,#e03131,12,0,middle,center,0,690,1610,190,65,,,,,,,,,,,,,
+comp_sdAks,SampleDataAksClusterDirectory · SampleDataKubernetesInventoryReader<br>(sample-data AKS adapters used by tests),rounded=1,#ffe3e3,#e03131,12,0,middle,center,0,890,1610,590,65,,,,,,,,,,,,,
+comp_sd,ConfigLens.SampleData,rounded=0,none,#1971c2,16,1,top,left,1,1640,1440,270,270,,,,,,,,,,,,,
+comp_sdp,ISampleDataProvider<br>SampleDataProvider,rounded=1,#d0ebff,#1971c2,13,0,middle,center,0,1660,1485,230,65,,,,comp_json,,,,,,,,,
+comp_json,Data/*.json + Raw POCOs<br>(deterministic fixtures),shape=cylinder3,#d0ebff,#1971c2,13,0,middle,center,0,1660,1590,230,85,,,,,,,,,,,,,
+comp_ext,External (Azure),rounded=0,none,#495057,16,1,top,left,1,70,1780,760,120,,,,,,,,,,,,,
+comp_armx,Azure Resource Manager<br>+ Entra ID,rounded=1,#e9ecef,#495057,13,0,middle,center,0,90,1820,300,60,,,,,,,,,,,,,
+comp_aksx,AKS API server,rounded=1,#e9ecef,#495057,13,0,middle,center,0,510,1820,300,60,,,,,,,,,,,,,

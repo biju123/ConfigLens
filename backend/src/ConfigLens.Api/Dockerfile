@@ -1,3 +1,15 @@
+# kubelogin is the exec-credential plugin AksClusterConnector shells out to
+# for Azure AD/Entra-integrated AKS clusters (GetClusterUserCredentials
+# returns a kubeconfig with an `exec: command: kubelogin` entry for those
+# clusters). Fetched in its own stage so the runtime image doesn't need curl.
+FROM debian:bookworm-slim AS kubelogin
+ARG KUBELOGIN_VERSION=v0.2.20
+ARG TARGETARCH
+RUN apt-get update && apt-get install -y --no-install-recommends curl unzip ca-certificates \
+    && curl -fsSL -o /tmp/kubelogin.zip "https://github.com/Azure/kubelogin/releases/download/${KUBELOGIN_VERSION}/kubelogin-linux-${TARGETARCH}.zip" \
+    && unzip -q /tmp/kubelogin.zip -d /tmp \
+    && install -m 0755 "/tmp/bin/linux_${TARGETARCH}/kubelogin" /usr/local/bin/kubelogin
+
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
@@ -15,6 +27,7 @@ RUN dotnet publish src/ConfigLens.Api/ConfigLens.Api.csproj -c Release -o /app -
 FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
 WORKDIR /app
 COPY --from=build /app .
+COPY --from=kubelogin /usr/local/bin/kubelogin /usr/local/bin/kubelogin
 
 ENV ASPNETCORE_URLS=http://+:8080
 EXPOSE 8080

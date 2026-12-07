@@ -34,6 +34,13 @@ public sealed class ConfigLensExceptionHandler(ILogger<ConfigLensExceptionHandle
         {
             logger.LogError(exception, "Unhandled exception while processing {Path}", httpContext.Request.Path);
         }
+        else if (exception is AksConnectivityException or AksTimeoutException)
+        {
+            // The response body only carries the friendly contextMessage (see Detail below) -
+            // the underlying Azure/Kubernetes exception (e.g. RequestFailedException with the
+            // real AuthorizationFailed/etc. reason) is only visible here.
+            logger.LogError(exception, "AKS connectivity failure while processing {Path}", httpContext.Request.Path);
+        }
 
         httpContext.Response.StatusCode = statusCode;
         httpContext.Response.ContentType = "application/problem+json";

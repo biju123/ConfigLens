@@ -11,7 +11,7 @@ namespace ConfigLens.Api.Controllers;
 /// </summary>
 [ApiController]
 [Route("api/aks")]
-[Authorize]
+//[Authorize]
 public sealed class AksDiscoveryController(IAksClusterDirectory clusterDirectory) : ControllerBase
 {
     [HttpGet("clusters")]

@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Text;
 using Azure;
 using Azure.Identity;
 using Azure.ResourceManager;
@@ -48,9 +50,65 @@ public sealed class AksClusterConnector(ArmClient armClient)
             () => cluster.GetClusterUserCredentials().Value.Kubeconfigs.First().Value,
             $"Unable to obtain credentials for AKS cluster '{clusterName}'.");
 
+        kubeconfigBytes = ConvertToServicePrincipalLogin(kubeconfigBytes, clusterName);
+
         using var kubeconfigStream = new MemoryStream(kubeconfigBytes);
         var config = KubernetesClientConfiguration.BuildConfigFromConfigFile(kubeconfigStream);
         return new k8s.Kubernetes(config);
+    }
+
+    /// <summary>
+    /// Azure AD/Entra-integrated clusters return a kubeconfig whose exec
+    /// plugin defaults to interactive device-code login (kubelogin -l
+    /// devicecode), which can never complete inside a headless backend
+    /// container. Rewrite it to -l spn via `kubelogin convert-kubeconfig` so
+    /// the exec plugin instead authenticates non-interactively using the
+    /// same AZURE_CLIENT_ID/AZURE_CLIENT_SECRET/AZURE_TENANT_ID env vars the
+    /// backend already uses for DefaultAzureCredential - kubelogin's spn
+    /// mode reads those directly. Local-account clusters have no exec
+    /// section in their kubeconfig and pass through unchanged.
+    /// </summary>
+    private static byte[] ConvertToServicePrincipalLogin(byte[] kubeconfigBytes, string clusterName)
+    {
+        if (!Encoding.UTF8.GetString(kubeconfigBytes).Contains("command: kubelogin", StringComparison.Ordinal))
+        {
+            return kubeconfigBytes;
+        }
+
+        var path = Path.Combine(Path.GetTempPath(), $"aks-{Guid.NewGuid():N}.kubeconfig");
+        try
+        {
+            File.WriteAllBytes(path, kubeconfigBytes);
+
+            var startInfo = new ProcessStartInfo("kubelogin")
+            {
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                UseShellExecute = false,
+            };
+            startInfo.ArgumentList.Add("convert-kubeconfig");
+            startInfo.ArgumentList.Add("-l");
+            startInfo.ArgumentList.Add("spn");
+            startInfo.ArgumentList.Add("--kubeconfig");
+            startInfo.ArgumentList.Add(path);
+
+            using var process = Process.Start(startInfo)
+                ?? throw new AksConnectivityException($"Unable to start kubelogin to convert credentials for AKS cluster '{clusterName}'.");
+
+            var stderr = process.StandardError.ReadToEnd();
+            process.WaitForExit();
+
+            if (process.ExitCode != 0)
+            {
+                throw new AksConnectivityException($"kubelogin failed to convert credentials for AKS cluster '{clusterName}': {stderr}");
+            }
+
+            return File.ReadAllBytes(path);
+        }
+        finally
+        {
+            File.Delete(path);
+        }
     }
 
     private SubscriptionResource GetSubscription(string subscriptionId)

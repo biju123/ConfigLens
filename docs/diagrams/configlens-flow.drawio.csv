@@ -1,0 +1,67 @@
+## ConfigLens architecture diagrams - draw.io CSV import
+## Import in draw.io: Arrange > Insert > Advanced > CSV... then paste this file and click Import.
+## Generated from the same layout model as the .excalidraw files.
+# label: %label%
+# style: %shape%;whiteSpace=wrap;html=1;fillColor=%fill%;strokeColor=%stroke%;fontSize=%fs%;dashed=%dashed%;verticalAlign=%valign%;align=%align%;fontStyle=%fstyle%;spacingLeft=8;spacingTop=4;arcSize=8;size=12;boundedLbl=1;
+# namespace: csvimport-
+# identity: id
+# width: @w
+# height: @h
+# left: x
+# top: y
+# ignore: id,shape,fill,stroke,fs,dashed,valign,align,fstyle,x,y,w,h,e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13
+# layout: none
+# connect: {"from": "e1", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;"}
+# connect: {"from": "e2", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;", "label": "No"}
+# connect: {"from": "e3", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;", "label": "Yes"}
+# connect: {"from": "e4", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;", "label": "No"}
+# connect: {"from": "e5", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;", "label": "retry"}
+# connect: {"from": "e6", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;", "label": "Yes"}
+# connect: {"from": "e7", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;"}
+# connect: {"from": "e8", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;", "label": "fix input"}
+# connect: {"from": "e9", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;", "label": "AKS"}
+# connect: {"from": "e10", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;", "label": "AppConfig"}
+# connect: {"from": "e11", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;", "label": "Characteristics"}
+# connect: {"from": "e12", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;", "label": "Dependency"}
+# connect: {"from": "e13", "to": "id", "style": "edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;endArrow=block;endFill=1;fontSize=12;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;", "label": "Yes"}
+id,label,shape,fill,stroke,fs,dashed,valign,align,fstyle,x,y,w,h,e1,e2,e3,e4,e5,e6,e7,e8,e9,e10,e11,e12,e13
+flow_title,ConfigLens — Scan execution &amp; comparison flow,text,none,none,28,0,top,left,1,0,-20,900,40,,,,,,,,,,,,,
+flow_start,User opens ConfigLens,ellipse,#b2f2bb,#2b8a3e,16,0,middle,center,0,240,50,260,70,flow_hasTok,,,,,,,,,,,,
+flow_hasTok,JWT in<br>sessionStorage?,rhombus,#fff9db,#e67700,15,0,middle,center,0,250,160,240,120,,flow_login,flow_newScan,,,,,,,,,,
+flow_login,LoginPage / LoginForm<br>username + password,rounded=1,#dbe4ff,#4263eb,15,0,middle,center,0,200,340,340,70,flow_postLogin,,,,,,,,,,,,
+flow_postLogin,POST /api/auth/login<br>LoginRequestValidator,rounded=1,#d3f9d8,#2f9e44,15,0,middle,center,0,200,450,340,70,flow_credOk,,,,,,,,,,,,
+flow_credOk,Credentials<br>valid?,rhombus,#fff9db,#e67700,15,0,middle,center,0,250,560,240,120,,,,flow_e401login,,flow_tok,,,,,,,
+flow_e401login,401 authentication-failure<br>ErrorBanner on LoginForm,rounded=1,#ffc9c9,#c92a2a,15,0,middle,center,0,640,585,300,70,,,,,flow_login,,,,,,,,
+flow_tok,JwtTokenService issues JWT<br>stored in sessionStorage + Redux auth,rounded=1,#fff3bf,#f08c00,14,0,middle,center,0,200,730,340,80,flow_newScan,,,,,,,,,,,,
+flow_newScan,NewScanPage<br>GET /api/reference-data → dropdowns,rounded=1,#dbe4ff,#4263eb,14,0,middle,center,0,200,860,340,80,flow_select,,,,,,,,,,,,
+flow_select,Select scan categories (1–4)<br>Redux scanSelection slice,rounded=1,#dbe4ff,#4263eb,15,0,middle,center,0,200,990,340,70,flow_params,,,,,,,,,,,,
+flow_params,ScanParametersForm<br>AKS: GET /api/aks/clusters → /namespaces,rounded=1,#dbe4ff,#4263eb,13,0,middle,center,0,200,1110,340,80,flow_run,,,,,,,,,,,,
+flow_run,Run: one POST /api/scans/&lt;category&gt;<br>per selected category (Promise.all),rounded=1,#dbe4ff,#4263eb,14,0,middle,center,0,200,1240,340,80,flow_jwtOk,,,,,,,,,,,,
+flow_jwtOk,Bearer JWT<br>valid?,rhombus,#fff9db,#e67700,15,0,middle,center,0,250,1370,240,120,,,,flow_e401,,flow_valOk,,,,,,,
+flow_e401,401 → clear session<br>redirect to /login,rounded=1,#ffc9c9,#c92a2a,15,0,middle,center,0,640,1395,300,70,,,,,,,flow_login,,,,,,
+flow_valOk,FluentValidation<br>passes?,rhombus,#fff9db,#e67700,15,0,middle,center,0,250,1540,240,120,,,,flow_e400,,flow_scanId,,,,,,,
+flow_e400,400 invalid-input<br>ProblemDetails → ErrorBanner,rounded=1,#ffc9c9,#c92a2a,15,0,middle,center,0,640,1565,300,70,,,,,,,,flow_params,,,,,
+flow_scanId,Scan service starts<br>ScanId = SCAN-yyyyMMdd-NNNNN,rounded=1,#fff3bf,#f08c00,15,0,middle,center,0,200,1710,340,70,flow_cat,,,,,,,,,,,,
+flow_cat,Scan<br>category?,rhombus,#fff9db,#e67700,15,0,middle,center,0,250,1830,240,120,,,,,,,,,flow_bAks,flow_bApp,flow_bChar,flow_bDep,
+flow_bAks,AKS Deployment<br>AksClusterConnector → ARM kubeconfig<br>k8s: list 7 resource kinds<br>KubernetesResourceMapper,rounded=1,#ffe3e3,#e03131,13,0,middle,center,0,-300,2020,300,130,flow_exc,,,,,,,,,,,,
+flow_bApp,Application Configuration<br>IApplicationConfigurationClient<br>→ ConfigTree<br>MaskingService hides secrets,rounded=1,#fff3bf,#f08c00,13,0,middle,center,0,20,2020,300,130,flow_exc,,,,,,,,,,,,
+flow_bChar,Configuration Characteristics<br>IRuleSetProvider → RuleSet<br>ValidationEngine → 8 IRuleEvaluators<br>→ Finding[] + summary counts,rounded=1,#fff3bf,#f08c00,13,0,middle,center,0,340,2020,300,130,flow_exc,,,,,,,,,,,,
+flow_bDep,Dependency Accessibility<br>IDependencyAccessibilityChecker<br>→ DependencyCheckResult[]<br>(accessible / inaccessible / timeout),rounded=1,#fff3bf,#f08c00,13,0,middle,center,0,660,2020,300,130,flow_exc,,,,,,,,,,,,
+flow_exc,Exception<br>thrown?,rhombus,#fff9db,#e67700,15,0,middle,center,0,250,2230,240,120,,flow_save,,,,,,,,,,,flow_eExc
+flow_eExc,ConfigLensExceptionHandler<br>→ ProblemDetails 4xx / 5xx<br>(e.g. AKS connectivity / not found),rounded=1,#ffc9c9,#c92a2a,15,0,middle,center,0,640,2250,300,90,,,,,,,,,,,,,
+flow_save,ScanRecord(Metadata + Result)<br>→ InMemoryScanRepository,rounded=1,#d0ebff,#1971c2,14,0,middle,center,0,200,2410,340,70,flow_ok,,,,,,,,,,,,
+flow_ok,200 OK + category response<br>(rule fails / timeouts are data),rounded=1,#d3f9d8,#2f9e44,14,0,middle,center,0,200,2530,340,80,flow_render,,,,,,,,,,,,
+flow_render,Render per-category ResultsView<br>Aks · AppConfig · Characteristics · Dependency,rounded=1,#dbe4ff,#4263eb,13,0,middle,center,0,200,2660,340,80,flow_end,,,,,,,,,,,,
+flow_end,Results shown,ellipse,#b2f2bb,#2b8a3e,16,0,middle,center,0,240,2790,260,70,,,,,,,,,,,,,
+flow_cmpFrame,Comparison flow (History → Compare),rounded=0,none,#4263eb,18,1,top,left,1,1080,50,800,1260,,,,,,,,,,,,,
+flow_c1,User opens Scan History,ellipse,#b2f2bb,#2b8a3e,16,0,middle,center,0,1160,110,280,70,flow_c2,,,,,,,,,,,,
+flow_c2,GET /api/scans?category=…<br>ScanHistoryTable,rounded=1,#d3f9d8,#2f9e44,16,0,middle,center,0,1110,220,380,70,flow_c3,,,,,,,,,,,,
+flow_c3,ComparisonSetupPage<br>pick current + baseline (ScanPicker),rounded=1,#dbe4ff,#4263eb,14,0,middle,center,0,1110,330,380,70,flow_c4,,,,,,,,,,,,
+flow_c4,POST /api/comparisons<br>{ currentScanId · baselineScanId },rounded=1,#d3f9d8,#2f9e44,14,0,middle,center,0,1110,440,380,70,flow_c5,,,,,,,,,,,,
+flow_c5,Both scans<br>exist?,rhombus,#fff9db,#e67700,15,0,middle,center,0,1180,550,240,120,,,,flow_ce1,,flow_c6,,,,,,,
+flow_ce1,404 not-found<br>(ScanNotFoundException),rounded=1,#ffc9c9,#c92a2a,14,0,middle,center,0,1530,575,300,70,,,,,,,,,,,,,
+flow_c6,Same<br>category?,rhombus,#fff9db,#e67700,15,0,middle,center,0,1180,720,240,120,,,,flow_ce2,,flow_c7,,,,,,,
+flow_ce2,400 category-mismatch<br>(CategoryMismatchException),rounded=1,#ffc9c9,#c92a2a,14,0,middle,center,0,1530,745,300,70,,,,,,,,,,,,,
+flow_c7,Category-specific static comparer<br>Aks · AppConfig · Characteristics · Dependency,rounded=1,#fff3bf,#f08c00,13,0,middle,center,0,1110,890,380,80,flow_c8,,,,,,,,,,,,
+flow_c8,CompareResultPage<br>→ &lt;Category&gt;ComparisonView,rounded=1,#dbe4ff,#4263eb,14,0,middle,center,0,1110,1010,380,70,flow_c9,,,,,,,,,,,,
+flow_c9,Diff shown,ellipse,#b2f2bb,#2b8a3e,16,0,middle,center,0,1160,1120,280,70,,,,,,,,,,,,,
