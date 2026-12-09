@@ -1,0 +1,214 @@
+
+ create a technical  highlevel solution diagram , a component diagram in excalidraw  for the configlens application which gives complete details of technical flow data flwo and different components involved in the data flow at a high level overview.
+
+ 
+
+Front end component
+
+  This components is the front door application for this tool which is a react application running on a container in AKS , actor/user  logged into the application .
+ 
+
+Following API end points of bakend is consuming by the front end react application to cater the following features
+ 
+
+End points
+
+1.AKSDeploymentScanController
+
+2.ReleasePipelineScanController
+
+3.ApplicationConfigController
+
+4.CharecteristicsScanController
+
+5.DependecyAccessScanController
+
+6.AuthController
+
+7.ScanHistoryController
+
+8.ScanCompareController
+
+ 
+
+AKSDeploymentScanController/scan payload accepts cluster, namespace of AKS and optional filter of resources looking for eg: deployment, services,pods etc..
+
+ 
+
+ReleasePipelineScanController/scan payload accepts awardingbdy, environment and release , optinal minor version
+
+ 
+
+ApplicationConfigController/scan payload accepts awardingbody, environment and release , optinal minor version
+
+ 
+
+CharecteristicsScanController/scan payload accepts awardingbody, environment and release
+
+ 
+
+DependecyAccessScanController/scan payload accepts awardingbody, environment and release , applications
+
+ 
+
+ScanHistoryController/list payload accepts scancategory, optional date start and end
+
+ 
+
+ScanCompareController/compare Another endpoint available is the ScanCompareControlleris to compare scan results. The payload for this API is scancategory, Currentscan, baseline scan. This will result a JSON with details like added resources, removed resources, changed resources
+
+ 
+
+ 
+
+All these endpoint accept inputs like BusinessStreamId, awardingBodyName , ApplicationVersion as the paylaod.
+
+Once the API receives the request a JSON based result returns and that will be displayed in the UI.
+
+ 
+
+AuthControllerend point provide different functionalities like Add/list/Modify Users,
+
+ 
+
+ 
+
+Back end component
+
+ 
+
+The backend endpoints hosted as a single backend application hosted in a container in AKS.
+
+All the API has got access to a datastore based on the behavior of the service.
+
+Authentication controller is handling all the authentication related process including to connect AUTH0 for authentication
+
+ 
+
+AKSDeploymentScanController   scan the AKS Kubernetes results based on the input field and save in the datastore and send the response to the frontend
+
+ 
+
+ReleasePipelineScanController  scan the release pipeline data in ADO using ADO API and save the result in datastore and return the result to the frontend
+
+ 
+
+ApplicationConfigController scan retrieve the configuration(masked sensitive information as JSON) from azure table storage and save the result in datastore and return the result to the frontend
+
+ 
+
+CharecteristicsScanController scan retrieve the pre uploaded configurations for the awardingbody, environment and release and return the result all these JSON to the frontend
+
+ 
+
+DependecyAccessScanController scan retrieve the information as JSON from azure table and store it locally and send to front end as JSON
+
+ 
+
+ScanHistoryController/list Extract the list of scan result stored in the datastore and return to front end
+
+ 
+
+ScanCompareController/compare based on payload for this API scancategory, Currentscan, baseline scan.Extract the  compare result as JSON with details like added resources, removed resources, changed resources and return to frontend
+
+ 
+
+ 
+
+ 
+
+ 
+
+Frontend UI diagrams in excalidraw
+
+There were the following scans possible with the tool
+
+ 
+
+In the new scan page
+
+ 
+
+AKSDeploymentScan 
+
+ReleasePipelineScan 
+
+ApplicationConfig
+
+CharecteristicsScan
+
+DependecyAccessScan
+
+ 
+
+Should be displayed and checkbox against each options. On selecting the checkbox it the option will be expanded to enter scan parameters
+
+ 
+
+AKSDeploymentScan 
+
+Input fields are AksCluster, Envieronment, namespace
+
+ click on scan with this selected the result screen display  with the list with following informations as columns
+
+Type  Name Replica Spec and Status
+
+ 
+
+On clciking on the Type object more details related to be display about the resource
+
+ 
+
+ReleasePipelineScan 
+
+Input fields are awardingbdy, environment and release , optinal minor version
+
+click on scan with this selected the result screen display  with the list with following informations as columns
+
+Artificats Environment version number status
+
+ 
+
+ApplicationConfig
+
+Input fields are awardingbdy, environment and release , optinal minor version
+
+click on scan with this selected the result screen display  with the list with following informations as columns
+
+This configuration should be searchable
+
+ If it is nested then the config should be displayed in hierarchical way section-> subsection ect..
+
+Configname Value
+
+ 
+
+CharecteristicsScan
+
+Input fields are  awardingbody, environment and release verion
+
+click on scan with this selected the result screen display  with the list with following informations as columns
+
+This ComponentName should be searchable
+
+ComponentName "default configuration(count)" "configurationoverride(count)" " DBConfiguration(count)"
+
+"default configuration(count)" "configurationoverride(count)" " DBConfiguration(count)" these column values should be clickable and on clicking each one  anew page should be loaded with details
+Configuration Name ,Type, Value , category , complexity, status as columns
+
+ 
+
+DependecyAccessScan
+ 
+
+Input fields are  awardingbody, environment and release verion
+
+click on scan with this selected the result screen display  with the list with following informations as columns
+
+Application name  dependepncycount status(eg:2/5) 2 pass out of 5
+
+ 
+
+AzureSQL - status - masked details
+
+AzureBlobstorage - status - masked details 
